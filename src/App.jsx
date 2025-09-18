@@ -1,16 +1,38 @@
 import './App.css'
 import ToDo from './todo';
+import Actor from './actor';
+import Singer from './singer';
 
 function App() {
+  const actors =['Bappa Raj', 'Omar Sunny', 'Salman Shah'];
+
+  const singers =[
+    {id: 1, name: 'Dr. Mahfuz', age: 68},
+    {id: 2, name: 'Tahsan', age: 45},
+    {id: 3, name: 'shuvro deb', age: 57},
+  ]
+
+
+
   return (
     <>
       <h1>React Core Concepts</h1>
+
+      {
+        singers.map(singer => <Singer key={singer.id} singer={singer}></Singer>)
+      }
+
+
+      {
+        actors.map(actor =><Actor actor={actor}></Actor>)
+      }
+
       <ToDo task="Learn React" isDone={true}></ToDo>
       <ToDo task="Revise js" isDone={false}></ToDo>
       <ToDo task="take a shower" isDone={true}></ToDo>
 
 
-      {/* <Person></Person>
+      <Person></Person>
       <Sports></Sports>
       <Pet></Pet>
       <Student></Student>
@@ -19,7 +41,7 @@ function App() {
       <Player name="Tamim" runs="5000"> </Player>
       <Player name="Mushfiq" runs="4500"> </Player>
       <Salami eid="Eid-ul Fitr" amount={5000}></Salami>
-      <Salami eid="Eid-ul Azha" ></Salami> */}
+      <Salami eid="Eid-ul Azha" ></Salami>
     </>
   )
 }
